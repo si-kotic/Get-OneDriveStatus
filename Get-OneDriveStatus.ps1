@@ -8,7 +8,9 @@ Function Get-OneDriveStatus {
             },
             ErrorMessage = "`"{0}`" is not a valid path."
         )]
-        [string]$FilePath
+        [string]$FilePath,
+        [Parameter(Mandatory=$false,DontShow=$true,HelpMessage="Return ONLY the OneDrive Synchronisation Status.")]
+        [switch]$Quiet
     )
     $file = Get-Item $filePath
     $Shell = New-Object -ComObject Shell.Application
@@ -25,5 +27,14 @@ Function Get-OneDriveStatus {
         }
     }
     $fileStatus = $folder.GetDetailsOf($folder.ParseName($file.Name), $availabilityStatusIndex)
-    Write-Output $fileStatus
+    if ($Quiet) {
+        $outputObject = $fileStatus
+    } elseif (!$Quiet) {
+        $outputObject = [PSCustomObject][ordered]@{
+            FileName            = $file.Name
+            OneDriveSyncStatus  = $fileStatus
+            FilePath            = $file.FullName
+        }
+    }
+    return $outputObject
 }
