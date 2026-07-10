@@ -1,4 +1,5 @@
 Function Get-OneDriveStatus {
+    [CmdLetBinding(SupportsShouldProcess=$true)]
     Param (
         $filePath
     )
