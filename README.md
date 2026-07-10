@@ -5,8 +5,8 @@
 Retrieve the OneDrive Synchronisation Status of a file.
 
 ## Todo
- - [ ] Configure to work with Directories as well as Files
- - [ ] Validate path provided as `filePath` parameter
+ - [x] Configure to work with Directories as well as Files
+ - [x] Validate path provided as `filePath` parameter
  - [ ] Provide option to output more detail (eg object containing filename) *or* less detail (ie simply the status of the current file) and parameterise.
 
 ## Usage
