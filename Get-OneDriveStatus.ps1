@@ -5,7 +5,8 @@ Function Get-OneDriveStatus {
         [ValidateScript(
             {
                 Test-Path $_
-            }
+            },
+            ErrorMessage = "`"{0}`" is not a valid path."
         )]
         [string]$filePath
     )
