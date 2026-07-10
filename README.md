@@ -7,7 +7,7 @@ Retrieve the OneDrive Synchronisation Status of a file.
 ## Todo
  - [x] Configure to work with Directories as well as Files
  - [x] Validate path provided as `filePath` parameter
- - [ ] Provide option to output more detail (eg object containing filename) *or* less detail (ie simply the status of the current file) and parameterise.
+ - [x] Provide option to output more detail (eg object containing filename) *or* less detail (ie simply the status of the current file) and parameterise.
 
 ## Usage
 Get-OneDriveStatus is packaged as a function. not simply a script.  Therefore you have to load the function in to your PowerShell session in order to use it.  You can do this using:
