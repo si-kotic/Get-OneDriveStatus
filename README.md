@@ -2,7 +2,7 @@
 
 **!Work in progress!**
 
-Retrieve the OneDrive Synchronisaton Status of a file.
+Retrieve the OneDrive Synchronisation Status of a file.
 
 ## Todo
  - [ ] Configure to work with Directories as well as Files
