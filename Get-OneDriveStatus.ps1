@@ -1,7 +1,13 @@
 Function Get-OneDriveStatus {
     [CmdLetBinding(SupportsShouldProcess=$true)]
     Param (
-        $filePath
+        [Parameter(Mandatory=$true,HelpMessage="Specify the path to a file in OneDrive for which you want to check the synchronisation status.")]
+        [ValidateScript(
+            {
+                Test-Path $_
+            }
+        )]
+        [string]$filePath
     )
     $file = Get-Item $filePath
     $Shell = New-Object -ComObject Shell.Application
