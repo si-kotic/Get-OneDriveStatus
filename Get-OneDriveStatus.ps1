@@ -1,0 +1,17 @@
+Function Get-OneDriveStatus {
+    Param (
+        $filePath
+    )
+    $file = Get-Item $filePath
+    $Shell = New-Object -ComObject Shell.Application
+    $folder = $shell.NameSpace($file.DirectoryName)
+    for ($i = 0; $i -lt 400; $i++) {
+        $fieldName = $folder.GetDetailsOf($null, $i)
+        if ($fieldName -eq "Availability Status") {
+            $availabilityStatusIndex = $i
+            break
+        }
+    }
+    $fileStatus = $folder.GetDetailsOf($folder.ParseName($file.Name), $availabilityStatusIndex)
+    Write-Output $fileStatus
+}
