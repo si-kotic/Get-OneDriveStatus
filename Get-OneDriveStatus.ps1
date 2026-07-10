@@ -8,7 +8,7 @@ Function Get-OneDriveStatus {
             },
             ErrorMessage = "`"{0}`" is not a valid path."
         )]
-        [string]$filePath
+        [string]$FilePath
     )
     $file = Get-Item $filePath
     $Shell = New-Object -ComObject Shell.Application
