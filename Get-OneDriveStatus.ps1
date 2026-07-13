@@ -27,13 +27,20 @@ Function Get-OneDriveStatus {
         }
     }
     $fileStatus = $folder.GetDetailsOf($folder.ParseName($file.Name), $availabilityStatusIndex)
+    $symbol = switch ($fileStatus) {
+        "Available when online" {"󰅣"}
+        "Available on this device" {"󰅠"}
+        "Sync pending" {"󰘿"}
+        default {"󰨹"}
+    }
     if ($Quiet) {
         $outputObject = $fileStatus
     } elseif (!$Quiet) {
         $outputObject = [PSCustomObject][ordered]@{
-            FileName            = $file.Name
-            OneDriveSyncStatus  = $fileStatus
-            FilePath            = $file.FullName
+            FileName                = $file.Name
+            OneDriveSyncStatus      = $fileStatus
+            OneDriveSyncStatusIcon  = $symbol
+            FilePath                = $file.FullName
         }
     }
     return $outputObject
